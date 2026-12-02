@@ -1,0 +1,55 @@
+CREATE DATABASE IF NOT EXISTS fruit_shop;
+USE fruit_shop;
+
+CREATE TABLE IF NOT EXISTS products (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ price DECIMAL(10,2) NOT NULL
+);
+
+INSERT INTO products(name,price)
+SELECT 'Apple',120 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name='Apple');
+INSERT INTO products(name,price)
+SELECT 'Banana',50 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name='Banana');
+INSERT INTO products(name,price)
+SELECT 'Mango',100 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name='Mango');
+INSERT INTO products(name,price)
+SELECT 'Orange',80 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name='Orange');
+INSERT INTO products(name,price)
+SELECT 'Grapes',90 WHERE NOT EXISTS (SELECT 1 FROM products WHERE name='Grapes');
+
+CREATE TABLE IF NOT EXISTS users (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100) NOT NULL,
+ username VARCHAR(100) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS admin (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(100) NOT NULL UNIQUE,
+ password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT NOT NULL,
+ product_name VARCHAR(100) NOT NULL,
+ quantity INT NOT NULL,
+ total_price DECIMAL(10,2) NOT NULL,
+ status VARCHAR(30) DEFAULT 'Pending',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS contact_messages (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(100),
+ email VARCHAR(150),
+ message TEXT,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Admin password is "password"
+INSERT INTO admin(username,password)
+SELECT 'admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llF0.8qS5q5J9Wf5q5J9W'
+WHERE NOT EXISTS (SELECT 1 FROM admin WHERE username='admin');
